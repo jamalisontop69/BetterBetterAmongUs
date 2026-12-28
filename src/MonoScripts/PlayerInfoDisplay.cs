@@ -394,7 +394,7 @@ internal class PlayerInfoDisplay : MonoBehaviour
     [HideFromIl2Cpp]
     private void SetInGameInfo(SplitStringBuilder ssbTagTop)
     {
-        ssbTagTop.Append(_player.GetRoleInfo(true));
+        ssbTagTop.Append(_player.Data.GetRoleInfo(true, BAUModdedSupportFlags.IsNameHandledByOtherMod ? _nameText?.text : null));
     }
 
     /// <summary>

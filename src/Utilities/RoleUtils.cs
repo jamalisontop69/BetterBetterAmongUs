@@ -99,8 +99,9 @@ internal static class RoleUtils
     /// </summary>
     /// <param name="playerData">The player data to get role information for.</param>
     /// <param name="displayTask">Whether to display the player's task completion progress.</param>
+    /// <param name="shownName">The name currently on screen. If another mod already wrote the role there, the role is not repeated.</param>
     /// <returns>Returns role info or <see cref="string.Empty"/> if the player's role information cannot be displayed.</returns>
-    internal static string GetRoleInfo(this NetworkedPlayerInfo playerData, bool displayTask)
+    internal static string GetRoleInfo(this NetworkedPlayerInfo playerData, bool displayTask, string? shownName = null)
     {
         if (!GameState.IsInGamePlay)
         {
@@ -120,7 +121,9 @@ internal static class RoleUtils
             }
         }
 
-        string roleInfo = playerData.RoleType.GetRoleName().ToColor(playerData.Role.TeamColor);
+        string roleName = playerData.RoleType.GetRoleName();
+        bool roleAlreadyShown = shownName != null && shownName.EndsWith($"({roleName})", StringComparison.OrdinalIgnoreCase);
+        string roleInfo = roleAlreadyShown ? string.Empty : roleName.ToColor(playerData.Role.TeamColor);
 
         if (!playerData.IsImpostorTeam() && playerData.Tasks.Count > 0)
         {
@@ -132,7 +135,8 @@ internal static class RoleUtils
                     if (task.Complete)
                         completedTasks++;
                 }
-                roleInfo += $" <color=#cbcbcb>({completedTasks}/{playerData.Tasks.Count})</color>";
+                string separator = roleAlreadyShown ? string.Empty : " ";
+                roleInfo += $"{separator}<color=#cbcbcb>({completedTasks}/{playerData.Tasks.Count})</color>";
             }
         }
 
