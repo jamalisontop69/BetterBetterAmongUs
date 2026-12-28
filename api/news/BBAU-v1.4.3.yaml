@@ -1,0 +1,27 @@
+^show: true
+^type: 1
+^title: Better Better Among Us v1.4.3
+^subtitle: Better chat, better lobbies
+^listtitle: BBAU v1.4.3
+^date: 2026-12-28T16:00:00-05:00
+
+^content-en_US:
+ # Better Better Among Us v1.4.3
+ ---
+
+ ## Change Log
+
+ #### Additions
+ - Added a match timer under your ping (off by default)
+ - Added an alert for hosts when the lobby is full
+ - Added /clear to clear your chat
+ - Added Ctrl+C to copy what you typed in chat
+
+ #### Changes
+ - Commands no longer have to wait for the chat cooldown
+
+ #### Bug Fixes
+ - Fixed the up arrow in chat not working after pressing down too many times
+ - Fixed empty messages being saved to your chat history
+ ---
+ ## [Github](https://github.com/jamalisontop69/BetterBetterAmongUs/)

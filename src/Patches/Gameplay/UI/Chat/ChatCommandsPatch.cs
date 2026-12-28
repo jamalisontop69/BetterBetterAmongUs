@@ -40,8 +40,8 @@ internal static class ChatCommandsPatch
             return true;
         }
 
-        // Check chat cooldown
-        bool IsOnCooldown = 3f - __instance.timeSinceLastMessage > 0f;
+        // Check chat cooldown, which only matters for commands that send something to other players
+        bool IsOnCooldown = closestCommand?.SetChatTimer == true && 3f - __instance.timeSinceLastMessage > 0f;
 
         string text = __instance.freeChatField.textArea.text;
 
@@ -53,8 +53,7 @@ internal static class ChatCommandsPatch
                 return false;
 
             // Add to chat history
-            if (ChatPatch.ChatHistory.Count == 0 || ChatPatch.ChatHistory[^1] != text) ChatPatch.ChatHistory.Add(text);
-            ChatPatch.CurrentHistorySelection = ChatPatch.ChatHistory.Count;
+            ChatPatch.AddToHistory(text);
             return true;
         }
 
@@ -68,8 +67,7 @@ internal static class ChatCommandsPatch
         HandleCommand();
 
         // Add command to chat history
-        if (ChatPatch.ChatHistory.Count == 0 || ChatPatch.ChatHistory[^1] != text) ChatPatch.ChatHistory.Add(text);
-        ChatPatch.CurrentHistorySelection = ChatPatch.ChatHistory.Count;
+        ChatPatch.AddToHistory(text);
 
         // Reset chat timer if command sets it
         if (closestCommand != null && closestCommand.SetChatTimer == true)

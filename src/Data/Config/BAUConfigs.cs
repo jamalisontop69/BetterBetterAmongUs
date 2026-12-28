@@ -94,6 +94,16 @@ internal static class BAUConfigs
     internal static BAUConfigEntry<bool> LobbyTimerWarning { get; } = new("Better Options", "LobbyTimerWarning", true);
 
     /// <summary>
+    /// Gets the configuration entry for show match timer setting.
+    /// </summary>
+    internal static BAUConfigEntry<bool> ShowMatchTimer { get; } = new("Better Options", "ShowMatchTimer", false);
+
+    /// <summary>
+    /// Gets the configuration entry for lobby full alert setting.
+    /// </summary>
+    internal static BAUConfigEntry<bool> LobbyFullAlert { get; } = new("Better Options", "LobbyFullAlert", true);
+
+    /// <summary>
     /// Gets the configuration entry for command prefix setting.
     /// </summary>
     internal static BAUConfigEntry<string> CommandPrefix { get; } = new("Mod", "CommandPrefix", "/");
@@ -118,7 +128,7 @@ internal static class BAUConfigs
             ForceOwnLanguage, ChatDarkMode, ChatInGameplay, LobbyPlayerInfo,
             DisableLobbyTheme, UnlockFPS, ShowFPS,
             MinimapIcons, BetterMinimapColors, VentColorGroups, BetterColorblindText,
-            CompressSettingFiles, ShowClock, LobbyTimerWarning, CommandPrefix,
+            CompressSettingFiles, ShowClock, LobbyTimerWarning, ShowMatchTimer, LobbyFullAlert, CommandPrefix,
             FavoriteColor, SettingsPreset
         ]);
 

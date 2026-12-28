@@ -28,6 +28,9 @@ internal sealed class BetterPingTracker : MonoBehaviour
     private TextMeshPro? text;
     private float smoothedDeltaTime;
 
+    // Static so the time survives if the tracker is recreated during a match
+    private static float matchTime;
+
     /// <summary>
     /// Initializes the BetterPingTracker with the required UI components.
     /// </summary>
@@ -59,6 +62,15 @@ internal sealed class BetterPingTracker : MonoBehaviour
 
         // Average the frame time so the FPS counter is readable instead of changing every frame
         smoothedDeltaTime = smoothedDeltaTime <= 0f ? Time.deltaTime : Mathf.Lerp(smoothedDeltaTime, Time.deltaTime, 0.05f);
+
+        if (GameState.IsLobby || !GameState.IsInGame)
+        {
+            matchTime = 0f;
+        }
+        else if (GameState.IsInGamePlay)
+        {
+            matchTime += Time.deltaTime;
+        }
 
         // Update position and appearance
         if (ChatPatch.IsChatVisible)
@@ -99,6 +111,12 @@ internal sealed class BetterPingTracker : MonoBehaviour
         if (BAUConfigs.ShowClock.Value)
         {
             sb.AppendFormat("<color=#ababab><size=75%>{0}</size></color>\n", DateTime.Now.ToShortTimeString());
+        }
+
+        if (BAUConfigs.ShowMatchTimer.Value && GameState.IsInGamePlay && !GameState.IsFreePlay)
+        {
+            int matchSeconds = (int)matchTime;
+            sb.AppendFormat("<color=#ababab><size=75%>{0}: <b>{1:00}:{2:00}</b></size></color>\n", TranslationStrings.MatchTimer.LocalizedString, matchSeconds / 60, matchSeconds % 60);
         }
 
         // Add Host Info if not in lobby
