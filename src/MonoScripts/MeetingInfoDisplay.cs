@@ -47,6 +47,16 @@ internal sealed class MeetingInfoDisplay : PlayerInfoDisplay
         _topText.fontSize = 1.3f;
         _namePos = _nameText.transform.localPosition - new Vector3(0f, 0.02f, 0f);
         _infoPos = _infoText.transform.localPosition;
+
+        if (BAUModdedSupportFlags.IsNameHandledByOtherMod)
+        {
+            // Names with a role added are long. Shrink them instead of letting them wrap into the line above.
+            _nameText.enableWordWrapping = false;
+            _nameText.fontSizeMax = _nameText.fontSize;
+            _nameText.fontSizeMin = _nameText.fontSize * 0.5f;
+            _nameText.enableAutoSizing = true;
+        }
+
         _TopPos = _topText.transform.localPosition;
 
         var PlayerLevel = pva.transform.Find("PlayerLevel");
@@ -151,7 +161,7 @@ internal sealed class MeetingInfoDisplay : PlayerInfoDisplay
             return;
 
         SetPlayerTags(_ssbTag);
-        _ssbInfo.Append(_playerInfo.GetRoleInfo(true));
+        _ssbInfo.Append(_playerInfo.GetRoleInfo(true, BAUModdedSupportFlags.IsNameHandledByOtherMod ? _nameText?.text : null));
 
         UpdateNameTextPosition(_ssbInfo.ToString(), _ssbInfo.ToString());
 
