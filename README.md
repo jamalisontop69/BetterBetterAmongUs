@@ -17,7 +17,11 @@ A client-sided mod that enhances the experience for the popular game Among Us!
 * **Lobby timer warning** - Hosts get a notification before the server closes the lobby.
 * **Clock** - Optional clock under your ping.
 * **Steadier FPS counter** that you can actually read.
+* **Match timer** - Optional timer showing how long the match has been going.
+* **Lobby full alert** - Hosts get a notification when the last spot fills up.
 * **`/code`** - Copies the lobby code to your clipboard.
+* **`/clear`** - Clears your chat.
+* **Better chat box** - Copy with Ctrl+C, and use commands without waiting for the chat cooldown.
 
 ## Installation
 ### For First-Time Installation:
@@ -120,6 +124,7 @@ BetterBetterAmongUs includes a client-side anti-cheat that works for both hosts 
 * `/player {id}` - Show information about a player.
 * `/players` - Show information about all players.
 * `/code` - Copy the lobby code to your clipboard.
+* `/clear` - Clear your chat, only for you.
 * `/setprefix {prefix}` - Change the command prefix.
 * `/kick {id} {ban}` - Kick a player, or ban them with `true`. **Host Only**
 * `/forceskip {count votes}` - Force ends a meeting. **Host Only**

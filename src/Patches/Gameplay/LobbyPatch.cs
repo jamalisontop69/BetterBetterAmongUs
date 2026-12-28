@@ -68,6 +68,7 @@ internal static class LobbyPatch
     internal static string lobbyTimerDisplay = "";
     private const float LobbyWarningTime = 60f;
     private static bool hasWarnedLobbyTimer = false;
+    private static bool hasAlertedLobbyFull = false;
 
     [HarmonyPatch(typeof(GameStartManager), nameof(GameStartManager.Start))]
     [HarmonyPostfix]
@@ -75,6 +76,7 @@ internal static class LobbyPatch
     {
         lobbyTimer = 600f; // Reset timer
         hasWarnedLobbyTimer = false;
+        hasAlertedLobbyFull = false;
 
         var extendedPassiveButton = IMonoExtension.AddExtension<ExtendedPassiveButton>(__instance.StartButton);
         extendedPassiveButton.OnHoldOrShiftClick += () =>
@@ -111,6 +113,7 @@ internal static class LobbyPatch
         lobbyTimerDisplay = $"{minutes:00}:{seconds:00}";
 
         CheckLobbyTimerWarning();
+        CheckLobbyFull();
 
         __instance.MinPlayers = 1; // Allow starting with just 1 player
     }
@@ -129,6 +132,26 @@ internal static class LobbyPatch
 
         hasWarnedLobbyTimer = true;
         BetterNotificationManager.Notify($"<color=#ff8800>{TranslationStrings.LobbyClosingSoon.Format(((int)LobbyWarningTime).ToString())}</color>", 6f);
+    }
+
+    // Tell the host once when the last spot fills up, and again if someone leaves and it refills
+    private static void CheckLobbyFull()
+    {
+        if (!GameState.IsHost || GameState.IsLocalGame || GameData.Instance == null || GameOptionsManager.Instance?.CurrentGameOptions == null)
+            return;
+
+        int maxPlayers = GameOptionsManager.Instance.CurrentGameOptions.MaxPlayers;
+        if (GameData.Instance.PlayerCount < maxPlayers)
+        {
+            hasAlertedLobbyFull = false;
+            return;
+        }
+
+        if (hasAlertedLobbyFull || !BAUConfigs.LobbyFullAlert.Value)
+            return;
+
+        hasAlertedLobbyFull = true;
+        BetterNotificationManager.Notify($"<color=#0dff00>{TranslationStrings.LobbyFull.Format(maxPlayers.ToString())}</color>", 5f);
     }
 
     [HarmonyPatch(typeof(GameStartManager), nameof(GameStartManager.Update))]

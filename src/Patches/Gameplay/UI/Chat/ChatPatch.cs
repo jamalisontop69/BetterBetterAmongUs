@@ -39,6 +39,19 @@ internal static class ChatPatch
     }
 
     /// <summary>
+    /// Remembers a sent message so it can be brought back with the arrow keys.
+    /// </summary>
+    internal static void AddToHistory(string text)
+    {
+        if (!string.IsNullOrWhiteSpace(text) && (ChatHistory.Count == 0 || ChatHistory[^1] != text))
+        {
+            ChatHistory.Add(text);
+        }
+
+        CurrentHistorySelection = ChatHistory.Count;
+    }
+
+    /// <summary>
     /// Removes all chat bubbles from the chat.
     /// </summary>
     internal static void ClearChat()
@@ -195,6 +208,12 @@ internal static class ChatPatch
                 ClipboardHelper.PutClipboardString(__instance.freeChatField.textArea.text);
                 __instance.freeChatField.textArea.SetText("");
             }
+            // Ctrl+c to copy text to clipboard
+            if ((Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) && Input.GetKeyDown(KeyCode.C)
+                && !string.IsNullOrEmpty(__instance.freeChatField.textArea.text))
+            {
+                ClipboardHelper.PutClipboardString(__instance.freeChatField.textArea.text);
+            }
             // Up arrow for chat history navigation
             if (Input.GetKeyDown(KeyCode.UpArrow) && ChatHistory.Any())
             {
@@ -204,7 +223,8 @@ internal static class ChatPatch
             // Down arrow for chat history navigation
             if (Input.GetKeyDown(KeyCode.DownArrow) && ChatHistory.Any())
             {
-                CurrentHistorySelection++;
+                // Stop one past the newest message, or the up arrow would have to undo every extra press
+                CurrentHistorySelection = Mathf.Min(CurrentHistorySelection + 1, ChatHistory.Count);
                 if (CurrentHistorySelection < ChatHistory.Count)
                     __instance.freeChatField.textArea.SetText(ChatHistory[CurrentHistorySelection]);
                 else __instance.freeChatField.textArea.SetText("");

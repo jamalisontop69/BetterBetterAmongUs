@@ -129,6 +129,16 @@ public static class TranslationStrings
     public static readonly TranslationString LobbyClosingSoon = new("LobbyClosingSoon");
 
     /// <summary>
+    /// Base Translation: Your lobby is full! ({0}/{0})
+    /// </summary>
+    public static readonly TranslationString LobbyFull = new("LobbyFull");
+
+    /// <summary>
+    /// Base Translation: Match
+    /// </summary>
+    public static readonly TranslationString MatchTimer = new("MatchTimer");
+
+    /// <summary>
     /// Base Translation: Preset {0}
     /// </summary>
     public static readonly TranslationString Setting_Preset = new("Setting.Preset");
@@ -319,12 +329,12 @@ public static class TranslationStrings
     public static readonly TranslationString BetterOption_LobbyTheme = new("BetterOption.LobbyTheme");
 
     /// <summary>
-    /// Base Translation: UnlockFPS
+    /// Base Translation: Unlock FPS
     /// </summary>
     public static readonly TranslationString BetterOption_UnlockFPS = new("BetterOption.UnlockFPS");
 
     /// <summary>
-    /// Base Translation: ShowFPS
+    /// Base Translation: Show FPS
     /// </summary>
     public static readonly TranslationString BetterOption_ShowFPS = new("BetterOption.ShowFPS");
 
@@ -337,6 +347,16 @@ public static class TranslationStrings
     /// Base Translation: Lobby Timer Warning
     /// </summary>
     public static readonly TranslationString BetterOption_LobbyTimerWarning = new("BetterOption.LobbyTimerWarning");
+
+    /// <summary>
+    /// Base Translation: Show Match Timer
+    /// </summary>
+    public static readonly TranslationString BetterOption_ShowMatchTimer = new("BetterOption.ShowMatchTimer");
+
+    /// <summary>
+    /// Base Translation: Lobby Full Alert
+    /// </summary>
+    public static readonly TranslationString BetterOption_LobbyFullAlert = new("BetterOption.LobbyFullAlert");
 
     /// <summary>
     /// Base Translation: Vent Color Groups

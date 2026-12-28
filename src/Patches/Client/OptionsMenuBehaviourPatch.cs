@@ -63,6 +63,8 @@ internal static class OptionsMenuBehaviourPatch
         ClientOptionItem.CreateToggle(TranslationStrings.BetterOption_CompressSettingFiles, BAUConfigs.CompressSettingFiles, 2, __instance, ConvertAllSettingFiles);
         ClientOptionItem.CreateToggle(TranslationStrings.BetterOption_ShowClock, BAUConfigs.ShowClock, 2, __instance);
         ClientOptionItem.CreateToggle(TranslationStrings.BetterOption_LobbyTimerWarning, BAUConfigs.LobbyTimerWarning, 2, __instance);
+        ClientOptionItem.CreateToggle(TranslationStrings.BetterOption_ShowMatchTimer, BAUConfigs.ShowMatchTimer, 2, __instance);
+        ClientOptionItem.CreateToggle(TranslationStrings.BetterOption_LobbyFullAlert, BAUConfigs.LobbyFullAlert, 2, __instance);
 
         // Button options (no toggle)
         if (!BAUPlugin.ModInfo.Starlight)
